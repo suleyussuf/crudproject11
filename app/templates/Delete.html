@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #ff6b6b 50%, #4ecdc4 75%, #ffeaa7 100%);
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .col-sm-6 {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3), 0 0 50px rgba(255, 154, 158, 0.1);
+            animation: shake 1s ease-in, pulse 3s infinite;
+            border: 3px solid #ff6b6b;
+            position: relative;
+            overflow: hidden;
+        }
+        .col-sm-6::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+            z-index: -1;
+        }
+        h1 {
+            background: linear-gradient(45deg, #e74c3c, #c0392b, #ff6b6b);
+            color: white;
+            border-radius: 10px;
+            padding: 10px;
+            text-shadow: 2px 2px 4px rgba(231, 76, 60, 0.5);
+            animation: rainbow 3s infinite;
+        }
+        .btn-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-danger::before {
+            content: '⚠️';
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+        .btn-danger:hover {
+            transform: scale(1.1) rotate(-5deg);
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-success::before {
+            content: '🏠';
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+        .btn-success:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3), 0 0 50px rgba(255, 154, 158, 0.1); }
+            50% { box-shadow: 0 10px 30px rgba(255, 154, 158, 0.5), 0 0 80px rgba(255, 154, 158, 0.2); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        .btn {
+            position: relative;
+            padding-left: 40px;
+        }
+    </style>
+</head>
+<body>
+<div class='container mt-5'>
+    <div class="col-sm-6 text-center" style="margin-left: 250px; padding: 10px;">
+        <h1>Are you want to delete..?</h1>
+        <form method="post" style="align-items:center;">
+            {%csrf_token%}
+            <button type="submit" class="btn btn-danger"> Confirm </button>
+            <a href="/" class="btn btn-success"> Back</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
